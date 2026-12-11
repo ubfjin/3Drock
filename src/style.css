@@ -80,6 +80,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:va
 .profile-card h2{font-family:Manrope,sans-serif;font-size:28px;margin:9px 0}.profile-card>p{color:var(--muted);font-size:13px;line-height:1.65;margin:0 0 22px}
 .profile-card label{display:block;font-size:13px;font-weight:700;margin:15px 0;color:var(--ink)}.profile-card input{display:block;width:100%;border:1px solid #cfc7bd;background:#fffdfb;padding:12px;margin-top:7px;color:var(--ink)}
 .profile-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.profile-actions .primary-button{min-height:45px;padding:10px 16px}.profile-actions .outline-button{padding:10px 16px}
+
+.report-export-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 4px;color:var(--muted);font-size:14px}.report-export-bar .outline-button{font-size:14px;white-space:nowrap}.report-export-bar button:disabled{opacity:.6;cursor:wait}@media(max-width:600px){.report-export-bar{align-items:stretch;flex-direction:column}.report-export-bar .outline-button{width:100%}}
 .autosave-note{flex:none;margin:0;padding:9px 28px;border-bottom:1px solid var(--line);background:#f2ece5;color:#765746;font-size:11px;line-height:1.5}
 @media(max-width:700px){.header-profile{font-size:12px}.profile-card{padding:24px}.autosave-note{padding:9px 20px}}
 

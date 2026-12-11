@@ -162,6 +162,26 @@ export async function loadClassroom(role, userId) {
   return { models, questions, responses, profiles, settings, grades };
 }
 
+// The dashboard can show only the first Supabase result page; exports must fetch every student row.
+export async function loadReportExportData() {
+  if (demoMode) return loadClassroom('teacher');
+  const allPages = async (query) => {
+    const rows = [];
+    const pageSize = 500;
+    for (let offset = 0; ; offset += pageSize) {
+      const page = check(await query().range(offset, offset + pageSize - 1));
+      rows.push(...page);
+      if (page.length < pageSize) return rows;
+    }
+  };
+  const [profiles, responses, grades] = await Promise.all([
+    allPages(() => supabase.from('profiles').select('*').neq('email', '').order('id')),
+    allPages(() => supabase.from('responses').select('*').order('user_id').order('model_id')),
+    allPages(() => supabase.from('grades').select('*').order('user_id').order('model_id')),
+  ]);
+  return { profiles, responses, grades };
+}
+
 export function modelUrl(model) {
   if (model.asset_url) return model.asset_url;
   return supabase.storage.from('rock-models').getPublicUrl(model.storage_path).data.publicUrl;
